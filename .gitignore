@@ -1,0 +1,16 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+data_raw/
+results/
+*.fastq.gz
+*.rds
+.RData.Rproj.user
+.Rhistory
+.RData
+data_raw/karlsson_2013_phyloseq.rds
+.Rproj.user
+.Rhistory
+.RData
+data_raw/karlsson_2013_phyloseq.rds
