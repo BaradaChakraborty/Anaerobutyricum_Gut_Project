@@ -1,54 +1,34 @@
-Anaerobutyricum hallii Acts as a Metabolically Uncoupled Modulator of Adipose Tissue Stress in Early-Stage Type 2 Diabetes
-Author: Barada Chakraborty
-Environment: R (v4.4.1), phyloseq, renv
-Status: Active Manuscript / Thesis Draft
+# Anaerobutyricum hallii Acts as a Metabolically Uncoupled Modulator of Adipose Tissue Stress in Early-Stage Type 2 Diabetes
 
-Project Overview
-This repository contains the computational pipeline and statistical models for a secondary functional metagenomic and clinical analysis of the Karlsson et al. (2013) cohort (n = 145).
+### 📄 Live Manuscript
+The complete, up-to-date research article detailing the biological mechanisms and discussion can be viewed here: 
+[Read the Active Manuscript on Google Docs](https://docs.google.com/document/d/1r8a76PO35YL1yJmP9PIfRXARNNz9eN37f5gqXiRXNfo/edit?usp=drive_link)
 
-The study challenges the generalized Metabolic Endotoxemia dogma (Gram-negative LPS) in early-stage metabolic syndrome. Instead, it identifies the Gram-positive, butyrate-producing commensal Anaerobutyricum hallii (formerly Eubacterium hallii) as a highly specific pre-glycemic biomarker and functional effector of adipose tissue dysregulation.
+## 🔬 Project Overview
+This repository contains the full computational pipeline and secondary metagenomic analysis of the Karlsson et al. (2013) European women cohort (n=145). 
 
-Key Hypotheses Tested:
-The Metabolic Sentinel Hypothesis: A. hallii expands in response to host lipid overflow during the prodromal dysmetabolic phase, prior to terminal glycemic failure (HbA1c).
+The study systematically challenges the prevailing Metabolic Endotoxemia hypothesis in the etiology of early-stage Type 2 Diabetes. By isolating specific bacterial drivers and utilizing a Predicted Butyrate Flux model, the data demonstrates that adipose tissue stress is driven not by broad Gram-negative Lipopolysaccharide (LPS) loads, but rather by Gram-positive metabolic inflammation. Specifically, the historically beneficial butyrate-producing commensal, *Anaerobutyricum hallii*, emerges as a highly specific pre-glycemic biomarker and functional effector.
 
-The LTA vs. LPS Driver: Early metabolic inflammation is driven by Gram-positive community expansion (LTA/TLR2 signaling) rather than classical Gram-negative endotoxemia.
+## 📊 Key Mechanistic Findings
+* **Endotoxemia Rejection:** Aggregate Gram-negative load showed no significant correlation with early adipose tissue distress (LAR; P=0.394), computationally rejecting classical LPS/TLR4 signaling as the primary driver.
+* **The Adipose 'Dual-Hit':** *A. hallii* expansion is strongly coupled with host lipid overflow (Triglycerides, P=0.002). It drives distinct adipose dysregulation by simultaneously elevating inflammatory Leptin (P=0.006) while acting as the top negative correlate for insulin-sensitizing Adiponectin among 50 gut genera.
+* **Pre-Glycemic Specificity:** This microbial shift is localized to early metabolic stress. It occurs prior to terminal glycemic failure (HbA1c, P=0.489) and is entirely uncoupled from systemic organ damage (Creatinine, P=0.666; sCD163, P=0.467).
+* **The Butyrate Paradox:** Despite its characterization as a beneficial commensal, functional modeling (R²=0.034, P=0.027) reveals *A. hallii* acts as a **Metabolically Uncoupled Modulator**. It possesses a high capacity for short-chain fatty acid flux but fails to stimulate protective GLP-1 incretin pathways (P=0.217).
 
-The Butyrate Paradox: High metabolic flux from A. hallii acts as an Uncoupled Modulator, failing to stimulate protective incretin pathways (GLP-1) while simultaneously exacerbating adipose tissue stress.
+## 💻 Computational Reproducibility & Methodology
+All analyses were conducted in the R statistical computing environment (v4.4.1). 
+* **Dependency Management:** Package versions (phyloseq, ggplot2, ggpubr) are locked using `renv` to prevent dependency conflicts.
+* **Taxonomic Filtering:** Utilized a custom direct-search algorithm bypassing standard `tax_glom` agglomeration to prevent database nomenclature data loss.
+* **Statistical Framework:** Non-parametric Spearman correlation profiling alongside Simple Linear Regression (Predicted Butyrate Flux = Abundance × 1.5).
 
-Key Findings
-Rejected the LPS Dogma: Aggregate Gram-negative load showed no statistical correlation with adipose tissue stress (P = 0.394).
+### Repository Structure
+* `/scripts`: R scripts for data ingestion, quality control, taxonomic filtering, and statistical modeling.
+* `/figures`: High-resolution `.png` and `.pdf` outputs of scatter plots, boxplots, and statistical correlations used in the manuscript.
+* `Project_Checkpoint_Feb16.RData`: Serialized workspace containing all final linear models and aggregated dataframes.
+* `renv.lock`: The reproducibility lockfile for all R packages.
 
-Adipose Dual-Hit: A. hallii expansion tightly correlates with circulating Triglycerides (P = 0.002), simultaneously tracking with inflammatory Leptin (P = 0.006) and suppressing insulin-sensitizing Adiponectin.
-
-Pre-Glycemic Specificity: The microbial shift is strictly linked to early-stage adipose stress, showing no correlation with terminal glycemic failure (HbA1c, P = 0.489), renal failure (Creatinine), or systemic macrophage activation (sCD163).
-
-Functional Flux Modeling: A linear regression model proxying Predicted Butyrate Flux (1.5x abundance) confirmed that despite high metabolic potential, A. hallii fails to deliver compensatory incretin benefits (P = 0.027 for host stress correlation; P = 0.217 for GLP-1).
-
-Repository Structure
-Anaerobutyricum_Gut_Project.Rproj: Main RStudio Project file.
-
-karlsson_data_ready.RData: Cleaned, pre-processed phyloseq objects and clinical metadata.
-
-Project_Checkpoint_Feb16.RData: Serialized workspace containing all final linear models, aggregated dataframes, and filtered taxonomic tables.
-
-Thesis.docx: The working manuscript detailing the Introduction, Materials and Methods, Results, and Discussion.
-
-figures directory: High-resolution png and pdf outputs of scatter plots, boxplots, and statistical correlations.
-
-Computational Reproducibility
-Absolute computational reproducibility is maintained using the renv package manager to prevent dependency conflicts.
-
-Instructions for Replication:
-
-Clone the repository: git clone https://github.com/BaradaChakraborty/Anaerobutyricum_Gut_Project.git
-
-Open the project via Anaerobutyricum_Gut_Project.Rproj in RStudio.
-
-Restore the environment by running renv::restore() in the R console.
-
-Load the data state by running load(Project_Checkpoint_Feb16.RData).
-
-Data Source and Acknowledgements
-The raw shotgun metagenomic sequencing and corresponding clinical metadata analyzed in this pipeline were originally sequenced and published by Karlsson, F. H., et al. (2013). Gut metagenome in European women with normal, impaired and diabetic glucose control. Nature, 498(7452), 99-103.
-
-Raw sequencing reads are publicly available via the European Nucleotide Archive (ENA) or NCBI Sequence Read Archive (SRA) under the accessions detailed in the primary publication.
+## 👥 Authors
+* **Barada Chakraborty** (Lead Researcher)
+* **Harsh Kumar** (Co-Author)
+* **Dr. Mohit Mazumder** (Corresponding Author)
+* Affiliation: OmicsLogic Bioinformatics & Data Science
