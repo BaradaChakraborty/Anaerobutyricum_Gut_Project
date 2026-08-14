@@ -1749,3 +1749,111 @@ print(p_functional)
 if(!dir.exists("figures")) dir.create("figures")
 ggsave("figures/Functional_Link_with_Pvalue.png", p_functional, width = 8, height = 6)
 
+# 1. Sync environment and load your exact workspace
+renv::restore()
+load("Project_Checkpoint_Feb16.RData")
+
+# 2. Build the clinical marker dataframe using the exact raw P-values from Manuscript 1
+clinical_results <- data.frame(
+  Marker = c("LAR", "Triglycerides", "Leptin", "BMI", "C-Peptide", 
+             "Fasting Glucose", "hsCRP", "GLP-1", "sCD163", "HbA1c", 
+             "IL-1", "Creatinine", "FGF-19"),
+  Raw_P = c(0.000335, 0.002, 0.006, 0.013, 0.016, 
+            0.058, 0.116, 0.217, 0.467, 0.489, 
+            0.551, 0.666, 0.784)
+)
+
+# 3. Apply the Benjamini-Hochberg (BH) False Discovery Rate correction
+clinical_results$FDR_q <- p.adjust(clinical_results$Raw_P, method = "BH")
+
+# 4. Sort the table by significance to make it easy to read
+clinical_results <- clinical_results[order(clinical_results$FDR_q), ]
+
+# 5. Print the final results to your console so you can copy them into your Word Document
+print(clinical_results)
+
+library(dplyr)
+
+# Replace 'genus_correlations' and 'p_value' with your actual variable names
+genus_correlations <- genus_correlations %>%
+  mutate(
+    FDR_q = p.adjust(p_value, method = "BH"),
+    # Create a strict threshold label for the plot colors
+    significance_label = ifelse(FDR_q < 0.05, "Significant", "ns")
+  )
+
+# Verify the correction isolated A. hallii
+head(genus_correlations)
+
+# Save the updated workspace so you don't lose the corrected data
+save.image("Project_Checkpoint_Feb16_Corrected.RData")
+
+Filter(function(x) is.data.frame(get(x)) && nrow(get(x)) == 50, ls())
+
+library(dplyr)
+
+# Apply the Benjamini-Hochberg correction to df_mass
+df_mass <- df_mass %>%
+  mutate(
+    FDR_q = p.adjust(YOUR_PVALUE_COLUMN_NAME, method = "BH"),
+    # Create a strict threshold label for the plot colors
+    significance_label = ifelse(FDR_q < 0.05, "Significant", "ns")
+  )
+
+# Verify the correction worked
+head(df_mass)
+
+# Save the updated workspace 
+save.image("Project_Checkpoint_Feb16_Corrected.RData")
+
+library(dplyr)
+library(ggplot2)
+
+# 1. Apply the Benjamini-Hochberg correction
+df_mass <- df_mass %>%
+  mutate(
+    FDR_q = p.adjust(P_value, method = "BH"),
+    # Create the strict threshold label for the plot colors
+    significance_label = ifelse(FDR_q < 0.05, "Significant", "ns")
+  )
+
+# 2. Verify the correction worked
+head(df_mass)
+
+# 3. Save the updated workspace so you don't lose the corrected data
+save.image("Project_Checkpoint_Feb16_Corrected.RData")
+
+# 4. Rebuild the Mass Screen Plot with the new FDR significance labels
+mass_screen_plot <- ggplot(df_mass, aes(x = reorder(Genus, Rho), y = Rho, fill = significance_label)) +
+  geom_bar(stat = "identity", color = "black") +
+  coord_flip() +
+  # Highlight significant taxa in green, gray out non-significant ones
+  scale_fill_manual(values = c("Significant" = "#2ca25f", "ns" = "#cccccc")) +
+  theme_minimal() +
+  labs(
+    title = "The Mass Screen: Who regulates Adiponectin?",
+    subtitle = "Top 50 Genera vs Adiponectin (FDR Corrected)",
+    x = "Genus",
+    y = "Correlation (Spearman Rho)",
+    fill = "FDR (q < 0.05)"
+  )
+
+# 5. Export the publication-ready figure
+ggsave(
+  filename = "Figure_2C_Adiponectin_Mass_Screen_FDR.png", 
+  plot = mass_screen_plot, 
+  width = 8, 
+  height = 10, 
+  dpi = 300,
+  bg = "white"
+)
+
+# Export the publication-ready figure directly to the 'figures' folder
+ggsave(
+  filename = "figures/Figure_2C_Adiponectin_Mass_Screen_FDR.png", 
+  plot = mass_screen_plot, 
+  width = 8, 
+  height = 10, 
+  dpi = 300,
+  bg = "white"
+)
